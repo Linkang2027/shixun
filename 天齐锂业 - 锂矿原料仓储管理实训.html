@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天齐锂业 - 锂矿原料仓储管理实训</title>
+<style>
+html,body{margin:0;padding:0;width:100%;min-height:100%}
+body{font-family:ui-sans-serif,system-ui,sans-serif;background:#f9fafb}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+.flex{display:flex}.grid{display:grid}.h-2{height:0.5rem}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-7xl{max-width:80rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-4{gap:1rem}.gap-3{gap:0.75rem}.gap-6{gap:1.5rem}.space-y-6>:not([hidden])~:not([hidden]){margin-top:calc(1.5rem * (1 - 0));margin-bottom:calc(1.5rem * 0)}.space-x-4>:not([hidden])~:not([hidden]){margin-right:calc(1rem * 0);margin-left:calc(1rem * (1 - 0))}.rounded-lg{border-radius:0.5rem}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-gray-200{border-color:#e5e7eb}.border-green-500{border-color:#22c55e}.bg-white{background-color:#fff}.bg-green-50{background-color:#f0fdf4}.bg-green-600{background-color:#16a34a}.bg-gray-200{background-color:#e5e7eb}.bg-gray-50{background-color:#f9fafb}.bg-gray-600{background-color:#4b5563}.bg-green-100{background-color:#dcfce7}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-3{padding:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.text-center{text-align:center}.text-lg{font-size:1.125rem}.text-sm{font-size:0.875rem}.text-xs{font-size:0.75rem}.text-xl{font-size:1.25rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.text-gray-500{color:#6b7280}.text-gray-600{color:#4b5563}.text-gray-800{color:#1f2937}.text-green-700{color:#15803d}.text-white{color:#fff}.text-gray-700{color:#374151}.text-green-600{color:#16a34a}.text-green-800{color:#166534}.shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -2px rgba(0,0,0,0.1)}.hover-bg-green-700:hover{background-color:#15803d}.hover-bg-gray-700:hover{background-color:#374151}.disabled{opacity:0.5;cursor:not-allowed}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-6{margin-top:1.5rem}.whitespace-nowrap{white-space:nowrap}.overflow-x-auto{overflow-x:auto}.pb-2{padding-bottom:0.5rem}
+@media(min-width:768px){.md-grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md-grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.progress-bar{transition:width 0.5s ease}
+.form-input{width:100%;padding:0.5rem;border:1px solid #d1d5db;border-radius:0.375rem;margin-top:0.25rem}
+.form-input:focus{outline:none;border-color:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,0.2)}
+.table-container{overflow-x:auto;border:1px solid #e5e7eb;border-radius:0.5rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:0.75rem;text-align:left;border-bottom:1px solid #e5e7eb}
+th{background-color:#f9fafb;font-weight:600;color:#374151;font-size:0.875rem}
+td{font-size:0.875rem;color:#4b5563}
+.btn{padding:0.75rem 1.5rem;border-radius:0.5rem;font-weight:500;cursor:pointer;border:none;transition:background-color 0.2s}
+.btn-green{background-color:#16a34a;color:#fff}.btn-green:hover{background-color:#15803d}
+.btn-gray{background-color:#4b5563;color:#fff}.btn-gray:hover{background-color:#374151}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.step-indicator{padding:0.5rem 0.75rem;border-radius:0.5rem;font-size:0.75rem;white-space:nowrap}
+.step-indicator.active{background-color:#16a34a;color:#fff}
+.step-indicator.completed{background-color:#22c55e;color:#fff}
+.step-indicator.pending{background-color:#e5e7eb;color:#4b5563}
+.action-item{background-color:#f0fdf4;padding:0.75rem;border-radius:0.5rem;border:1px solid #bbf7d0}
+.action-item span{color:#15803d;font-size:0.875rem}
+</style>
+</head>
+<body>
+<header style="background:linear-gradient(135deg,#22c55e 0%,#16a34a 100%);padding:20px 0;box-shadow:0 2px 8px rgba(0,0,0,0.1)">
+<div style="max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center">
+<svg style="width:32px;height:32px;color:white;margin-right:12px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+<h1 style="color:white;font-size:24px;font-weight:bold;margin:0">天齐锂业 - 锂矿原料仓储管理实训</h1>
+</div>
+</header>
+
+<div id="app" class="min-h-screen bg-white">
+<main class="max-w-7xl mx-auto px-4 py-8">
+<div class="text-center text-gray-500 py-10">正在初始化实训环境...</div>
+</main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+ let currentStep = 0;
+ let formData = {
+ batchNo: '', materialType: '锂精矿', grade: '', weight: '',
+ zone: 'A', inventory: [], physicalCount: ''
+ };
+ let reportData = null;
+
+ const steps = [{"step": 1, "title": "入库验收", "description": "负责锂精矿、碳酸锂等原料的入库验收，核对品位与数量，确保原料质量符合天齐锂业入库标准。", "actions": ["核对送货单与采购订单", "抽样检测锂品位", "确认入库数量并签收"], "formType": "input", "formFields": [{"id": "batchNo", "label": "原料批次号", "type": "text", "placeholder": "例如：LI-2026-001"}, {"id": "materialType", "label": "原料类型", "type": "select", "placeholder": "", "options": ["锂精矿", "碳酸锂", "氢氧化锂"]}, {"id": "grade", "label": "锂品位 (%)", "type": "number", "placeholder": "例如：6.0"}, {"id": "weight", "label": "入库重量 (吨)", "type": "number", "placeholder": "例如：50"}]}, {"step": 2, "title": "库位规划", "description": "根据原料品类进行分区存储，锂精矿存入 A 区，碳酸锂存入 B 区，确保存储安全合规。", "actions": ["查看仓库平面图", "分配存储库位", "更新库位状态标识"], "formType": "select", "formFields": [{"id": "zone", "label": "存储区域", "type": "select", "placeholder": "", "options": ["A 区 - 锂精矿", "B 区 - 碳酸锂", "C 区 - 氢氧化锂"]}]}, {"step": 3, "title": "WMS 录入", "description": "使用 WMS 系统（SAP EWM 模拟）录入库存数据，生成电子台账，确保系统数据与实物一致。", "actions": ["登录 SAP EWM 系统", "录入入库单据", "生成库存台账"], "formType": "table", "formFields": [{"id": "wmsBatch", "label": "批次", "type": "text", "placeholder": ""}, {"id": "wmsWeight", "label": "重量", "type": "number", "placeholder": ""}]}, {"step": 4, "title": "库存盘点", "description": "执行每月一次库存盘点，核对 SAP 系统库存与实物库存，处理差异情况并上报。", "actions": ["导出 SAP 盘点单", "现场实物清点", "记录盘点差异并上报"], "formType": "calculator", "formFields": [{"id": "physicalCount", "label": "实物盘点数量 (吨)", "type": "number", "placeholder": ""}]}, {"step": 5, "title": "报表生成", "description": "汇总仓储数据，生成库存管理报表，分析库存周转率与账实相符率，上报管理层。", "actions": ["汇总入库数据", "计算库存结余", "导出管理报表"], "formType": "display", "formFields": []}];
+
+ const app = document.getElementById('app');
+
+ function renderStepIndicator() {
+ return steps.map((step, index) => {
+ const isActive = index === currentStep;
+ const isCompleted = index < currentStep;
+ const status = isActive ? 'active' : isCompleted ? 'completed' : 'pending';
+ return `<div class="step-indicator ${status}">步骤${index + 1}: ${step.title}</div>`;
+ }).join('');
+ }
+
+ function renderActions() {
+ const step = steps[currentStep];
+ return step.actions.map(action => 
+ `<div class="action-item"><span>✓ ${action}</span></div>`
+ ).join('');
+ }
+
+ function renderFormContent() {
+ switch(currentStep) {
+ case 0:
+ return `
+ <div class="bg-gray-50 p-4 rounded-lg" style="grid-column:1/-1">
+ <h4 class="font-semibold text-gray-700 mb-3">入库信息登记</h4>
+ <div class="grid grid-cols-1 md-grid-cols-2 gap-4">
+ <div>
+ <label class="text-sm text-gray-600">原料批次号</label>
+ <input type="text" id="batchNo" value="${formData.batchNo}" class="form-input" placeholder="例如：LI-2026-001">
+ </div>
+ <div>
+ <label class="text-sm text-gray-600">原料类型</label>
+ <select id="materialType" class="form-input">
+ <option value="锂精矿" ${formData.materialType==='锂精矿'?'selected':''}>锂精矿</option>
+ <option value="碳酸锂" ${formData.materialType==='碳酸锂'?'selected':''}>碳酸锂</option>
+ <option value="氢氧化锂" ${formData.materialType==='氢氧化锂'?'selected':''}>氢氧化锂</option>
+ </select>
+ </div>
+ <div>
+ <label class="text-sm text-gray-600">锂品位 (%)</label>
+ <input type="number" id="grade" value="${formData.grade}" class="form-input" placeholder="例如：6.0">
+ </div>
+ <div>
+ <label class="text-sm text-gray-600">入库重量 (吨)</label>
+ <input type="number" id="weight" value="${formData.weight}" class="form-input" placeholder="例如：50">
+ </div>
+ </div>
+ </div>`;
+ case 1:
+ return `
+ <div class="bg-gray-50 p-4 rounded-lg" style="grid-column:1/-1">
+ <h4 class="font-semibold text-gray-700 mb-3">库位分配</h4>
+ <div class="grid grid-cols-1 md-grid-cols-2 gap-4">
+ <div>
+ <label class="text-sm text-gray-600">选择存储区域</label>
+ <select id="zone" class="form-input">
+ <option value="A" ${formData.zone==='A'?'selected':''}>A 区 - 锂精矿</option>
+ <option value="B" ${formData.zone==='B'?'selected':''}>B 区 - 碳酸锂</option>
+ <option value="C" ${formData.zone==='C'?'selected':''}>C 区 - 氢氧化锂</option>
+ </select>
+ </div>
+ <div class="p-3 bg-white border rounded">
+ <p class="text-sm text-gray-500">当前批次</p>
+ <p class="text-lg font-semibold">${formData.batchNo || '未填写'}</p>
+ <p class="text-sm text-gray-500 mt-2">建议库位：${formData.zone === 'A' ? 'A-01-05' : formData.zone === 'B' ? 'B-02-10' : 'C-03-01'}</p>
+ </div>
+ </div>
+ </div>`;
+ case 2:
+ const rows = formData.inventory.length === 0 
+ ? '<tr><td colspan="5" class="text-center text-gray-400 py-4">暂无数据，请录入入库记录</td></tr>'
+ : formData.inventory.map(item => 
+ `<tr><td class="text-sm">${item.batch}</td><td class="text-sm">${item.type}</td><td class="text-sm">${item.grade}%</td><td class="text-sm">${item.weight}</td><td class="text-sm">${item.date}</td></tr>`
+ ).join('');
+ return `
+ <div class="bg-gray-50 p-4 rounded-lg" style="grid-column:1/-1">
+ <h4 class="font-semibold text-gray-700 mb-3">SAP EWM 系统录入</h4>
+ <div class="mb-4 flex gap-2" style="flex-wrap:wrap">
+ <input type="text" id="wmsBatch" placeholder="批次号" class="form-input" style="flex:1;min-width:100px">
+ <select id="wmsType" class="form-input" style="min-width:100px">
+ <option value="锂精矿">锂精矿</option>
+ <option value="碳酸锂">碳酸锂</option>
+ <option value="氢氧化锂">氢氧化锂</option>
+ </select>
+ <input type="number" id="wmsGrade" placeholder="品位%" class="form-input" style="min-width:80px">
+ <input type="number" id="wmsWeight" placeholder="重量" class="form-input" style="min-width:80px">
+ <button id="addRecord" class="btn btn-green" style="white-space:nowrap">+ 录入</button>
+ </div>
+ <div class="table-container">
+ <table class="min-w-full bg-white">
+ <thead><tr><th class="text-xs">批次</th><th class="text-xs">类型</th><th class="text-xs">品位 (%)</th><th class="text-xs">重量 (吨)</th><th class="text-xs">日期</th></tr></thead>
+ <tbody>${rows}</tbody>
+ </table>
+ </div>
+ </div>`;
+ case 3:
+ const totalWeight = formData.inventory.reduce((sum, item) => sum + parseFloat(item.weight || 0), 0);
+ return `
+ <div class="bg-gray-50 p-4 rounded-lg" style="grid-column:1/-1">
+ <h4 class="font-semibold text-gray-700 mb-3">实物盘点录入</h4>
+ <div class="grid grid-cols-1 md-grid-cols-2 gap-4">
+ <div class="p-4 bg-white border rounded-lg shadow-md">
+ <p class="text-sm text-gray-500">SAP 系统库存总量 (吨)</p>
+ <p class="text-2xl font-bold text-green-600 mt-1">${totalWeight.toFixed(2)}</p>
+ </div>
+ <div>
+ <label class="text-sm text-gray-600">实物盘点数量 (吨)</label>
+ <input type="number" id="physicalCount" value="${formData.physicalCount}" class="form-input" placeholder="输入实际清点数量">
+ </div>
+ ${formData.physicalCount ? `
+ <div class="md-grid-cols-2 col-span-full">
+ <div class="p-3 bg-white border rounded ${parseFloat(formData.physicalCount) >= totalWeight * 0.98 ? 'bg-green-50' : 'bg-red-50'}">
+ <p class="text-sm text-gray-500">账实相符率</p>
+ <p class="text-xl font-bold ${parseFloat(formData.physicalCount) >= totalWeight * 0.98 ? 'text-green-600' : 'text-red-600'}">${((parseFloat(formData.physicalCount) / totalWeight) * 100).toFixed(2)}%</p>
+ </div>
+ </div>` : ''}
+ </div>
+ </div>`;
+ case 4:
+ if (!reportData) return '<p class="text-gray-500 text-center py-8" style="grid-column:1/-1">请点击"生成报表"查看结果</p>';
+ return `
+ <div class="bg-gray-50 p-4 rounded-lg" style="grid-column:1/-1">
+ <h4 class="font-semibold text-gray-700 mb-3">库存管理报表 - ${new Date().toLocaleDateString()}</h4>
+ <div class="grid grid-cols-2 md-grid-cols-4 gap-4">
+ <div class="bg-white p-4 rounded-lg shadow-md">
+ <p class="text-xs text-gray-500">入库总批次</p>
+ <p class="text-2xl font-bold text-gray-800 mt-1">${reportData.totalItems}</p>
+ </div>
+ <div class="bg-white p-4 rounded-lg shadow-md">
+ <p class="text-xs text-gray-500">系统总库存 (吨)</p>
+ <p class="text-2xl font-bold text-gray-800 mt-1">${reportData.totalWeight}</p>
+ </div>
+ <div class="bg-white p-4 rounded-lg shadow-md">
+ <p class="text-xs text-gray-500">实物盘点 (吨)</p>
+ <p class="text-2xl font-bold text-gray-800 mt-1">${reportData.physicalCount}</p>
+ </div>
+ <div class="bg-white p-4 rounded-lg shadow-md">
+ <p class="text-xs text-gray-500">账实相符率</p>
+ <p class="text-2xl font-bold ${reportData.matchRate >= 98 ? 'text-green-600' : 'text-red-600'} mt-1">${reportData.matchRate}%</p>
+ </div>
+ </div>
+ <div class="text-center mt-6">
+ <button class="text-green-600 text-sm hover:underline" onclick="alert('导出功能演示：报表已导出')">
+ 📥 导出 Excel 报表
+ </button>
+ </div>
+ </div>`;
+ default: return '';
+ }
+ }
+
+ function render() {
+ const step = steps[currentStep];
+ const progressPercent = ((currentStep + 1) / steps.length) * 100;
+ 
+ app.innerHTML = `
+ <div>
+ <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+ <div class="flex justify-between items-center mb-2 overflow-x-auto pb-2">
+ <div class="flex space-x-4" style="flex-wrap:nowrap">${renderStepIndicator()}</div>
+ </div>
+ <div class="w-full bg-gray-200 rounded-full h-2">
+ <div class="bg-green-600 h-2 rounded-full progress-bar" style="width:${progressPercent}%"></div>
+ </div>
+ </div>
+ 
+ <div class="space-y-6 mb-8">
+ <div class="bg-white rounded-lg shadow-md p-6">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-xl font-bold text-gray-800">第 ${currentStep + 1} 步：${step.title}</h2>
+ <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">${currentStep + 1}/${steps.length}</span>
+ </div>
+ <p class="text-gray-600 mb-6">${step.description}</p>
+ 
+ <div class="mb-6">
+ <h3 class="font-semibold text-gray-700 mb-3">需要执行的操作:</h3>
+ <div class="grid grid-cols-1 md-grid-cols-3 gap-3">${renderActions()}</div>
+ </div>
+ 
+ <div class="grid grid-cols-1 gap-6">${renderFormContent()}</div>
+ 
+ <div class="flex justify-between mt-6">
+ <button id="btnBack" class="btn btn-gray" ${currentStep === 0 ? 'disabled' : ''}>上一步</button>
+ <div class="flex space-x-4">
+ <button id="btnNext" class="btn btn-green">${currentStep === steps.length - 1 ? '生成报表' : '下一步'}</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+ <div class="flex justify-center space-x-4">
+ <button id="btnRestart" class="btn btn-gray">重新开始</button>
+ </div>
+ </div>`;
+ 
+ bindEvents();
+ }
+
+ function bindEvents() {
+ document.getElementById('btnBack')?.addEventListener('click', () => {
+ if (currentStep > 0) { currentStep--; render(); }
+ });
+ 
+ document.getElementById('btnNext')?.addEventListener('click', () => {
+ if (currentStep === 2 && formData.inventory.length === 0) {
+ alert('请先录入至少一条入库记录'); return;
+ }
+ if (currentStep === 3) {
+ const val = document.getElementById('physicalCount')?.value;
+ if (!val) { alert('请填写盘点数量'); return; }
+ formData.physicalCount = val;
+ }
+ if (currentStep === 4) {
+ const totalWeight = formData.inventory.reduce((s, i) => s + parseFloat(i.weight), 0);
+ reportData = {
+ totalItems: formData.inventory.length,
+ totalWeight: totalWeight.toFixed(2),
+ physicalCount: formData.physicalCount ? parseFloat(formData.physicalCount).toFixed(2) : totalWeight.toFixed(2),
+ matchRate: formData.physicalCount ? ((parseFloat(formData.physicalCount) / totalWeight) * 100).toFixed(2) : '100.00'
+ };
+ }
+ if (currentStep < steps.length - 1) { currentStep++; render(); }
+ else { alert('✅ 实训任务完成！报表已生成。'); }
+ });
+ 
+ document.getElementById('btnRestart')?.addEventListener('click', () => {
+ currentStep = 0;
+ formData = { batchNo: '', materialType: '锂精矿', grade: '', weight: '', zone: 'A', inventory: [], physicalCount: '' };
+ reportData = null;
+ render();
+ });
+ 
+ // 步骤 0 表单
+ ['batchNo','grade','weight'].forEach(id => {
+ document.getElementById(id)?.addEventListener('input', (e) => { formData[e.target.id] = e.target.value; });
+ });
+ document.getElementById('materialType')?.addEventListener('change', (e) => { formData.materialType = e.target.value; });
+ 
+ // 步骤 1 库位选择
+ document.getElementById('zone')?.addEventListener('change', (e) => { formData.zone = e.target.value; render(); });
+ 
+ // 步骤 2 WMS 录入
+ document.getElementById('addRecord')?.addEventListener('click', () => {
+ const batch = document.getElementById('wmsBatch')?.value;
+ const type = document.getElementById('wmsType')?.value;
+ const grade = document.getElementById('wmsGrade')?.value;
+ const weight = document.getElementById('wmsWeight')?.value;
+ if (!batch || !weight) { alert('请填写批次和重量'); return; }
+ formData.inventory.push({
+ id: Date.now(), batch, type, grade: grade || '标准', weight, zone: formData.zone, date: new Date().toLocaleDateString()
+ });
+ document.getElementById('wmsBatch').value = '';
+ document.getElementById('wmsWeight').value = '';
+ render();
+ });
+ 
+ // 步骤 3 盘点
+ document.getElementById('physicalCount')?.addEventListener('input', (e) => {
+ formData.physicalCount = e.target.value;
+ render();
+ });
+ }
+
+ render();
+});
+</script>
+</body>
+</html>

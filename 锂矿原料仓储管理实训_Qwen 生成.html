@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>锂矿原料仓储管理实训</title>
+ <style>
+ html,
+ body {
+ margin: 0;
+ padding: 0;
+ width: 100%;
+ min-height: 100%;
+ overflow: visible;
+ }
+
+ body {
+ position: relative;
+ }
+
+ * {
+ scrollbar-width: none;
+ -ms-overflow-style: none;
+ }
+
+ *::-webkit-scrollbar {
+ display: none;
+ }
+ </style>
+ <style>
+ *,
+ ::before,
+ ::after {
+ --tw-border-spacing-x: 0;
+ --tw-border-spacing-y: 0;
+ --tw-translate-x: 0;
+ --tw-translate-y: 0;
+ --tw-rotate: 0;
+ --tw-skew-x: 0;
+ --tw-skew-y: 0;
+ --tw-scale-x: 1;
+ --tw-scale-y: 1;
+ --tw-pan-x: ;
+ --tw-pan-y: ;
+ --tw-pinch-zoom: ;
+ --tw-scroll-snap-strictness: proximity;
+ --tw-gradient-from-position: ;
+ --tw-gradient-via-position: ;
+ --tw-gradient-to-position: ;
+ --tw-ordinal: ;
+ --tw-slashed-zero: ;
+ --tw-numeric-figure: ;
+ --tw-numeric-spacing: ;
+ --tw-numeric-fraction: ;
+ --tw-ring-inset: ;
+ --tw-ring-offset-width: 0px;
+ --tw-ring-offset-color: #fff;
+ --tw-ring-color: rgb(59 130 246 / 0.5);
+ --tw-ring-offset-shadow: 0 0 #0000;
+ --tw-ring-shadow: 0 0 #0000;
+ --tw-shadow: 0 0 #0000;
+ --tw-shadow-colored: 0 0 #0000;
+ --tw-blur: ;
+ --tw-brightness: ;
+ --tw-contrast: ;
+ --tw-grayscale: ;
+ --tw-hue-rotate: ;
+ --tw-invert: ;
+ --tw-saturate: ;
+ --tw-sepia: ;
+ --tw-drop-shadow: ;
+ --tw-backdrop-blur: ;
+ --tw-backdrop-brightness: ;
+ --tw-backdrop-contrast: ;
+ --tw-backdrop-grayscale: ;
+ --tw-backdrop-hue-rotate: ;
+ --tw-backdrop-invert: ;
+ --tw-backdrop-opacity: ;
+ --tw-backdrop-saturate: ;
+ --tw-backdrop-sepia: ;
+ --tw-contain-size: ;
+ --tw-contain-layout: ;
+ --tw-contain-paint: ;
+ --tw-contain-style:
+ }
+
+ ::backdrop {
+ --tw-border-spacing-x: 0;
+ --tw-border-spacing-y: 0;
+ --tw-translate-x: 0;
+ --tw-translate-y: 0;
+ --tw-rotate: 0;
+ --tw-skew-x: 0;
+ --tw-skew-y: 0;
+ --tw-scale-x: 1;
+ --tw-scale-y: 1;
+ --tw-pan-x: ;
+ --tw-pan-y: ;
+ --tw-pinch-zoom: ;
+ --tw-scroll-snap-strictness: proximity;
+ --tw-gradient-from-position: ;
+ --tw-gradient-via-position: ;
+ --tw-gradient-to-position: ;
+ --tw-ordinal: ;
+ --tw-slashed-zero: ;
+ --tw-numeric-figure: ;
+ --tw-numeric-spacing: ;
+ --tw-numeric-fraction: ;
+ --tw-ring-inset: ;
+ --tw-ring-offset-width: 0px;
+ --tw-ring-offset-color: #fff;
+ --tw-ring-color: rgb(59 130 246 / 0.5);
+ --tw-ring-offset-shadow: 0 0 #0000;
+ --tw-ring-shadow: 0 0 #0000;
+ --tw-shadow: 0 0 #0000;
+ --tw-shadow-colored: 0 0 #0000;
+ --tw-blur: ;
+ --tw-brightness: ;
+ --tw-contrast: ;
+ --tw-grayscale: ;
+ --tw-hue-rotate: ;
+ --tw-invert: ;
+ --tw-saturate: ;
+ --tw-sepia: ;
+ --tw-drop-shadow: ;
+ --tw-backdrop-blur: ;
+ --tw-backdrop-brightness: ;
+ --tw-backdrop-contrast: ;
+ --tw-backdrop-grayscale: ;
+ --tw-backdrop-hue-rotate: ;
+ --tw-backdrop-invert: ;
+ --tw-backdrop-opacity: ;
+ --tw-backdrop-saturate: ;
+ --tw-backdrop-sepia: ;
+ --tw-contain-size: ;
+ --tw-contain-layout: ;
+ --tw-contain-paint: ;
+ --tw-contain-style:
+ }
+
+ /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */
+ *,
+ ::after,
+ ::before {
+ box-sizing: border-box;
+ border-width: 0;
+ border-style: solid;
+ border-color: #e5e7eb
+ }
+
+ ::after,
+ ::before {
+ --tw-content: ''
+ }
+
+ :host,
+ html {
+ line-height: 1.5;
+ -webkit-text-size-adjust: 100%;
+ -moz-tab-size: 4;
+ tab-size: 4;
+ font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+ font-feature-settings: normal;
+ font-variation-settings: normal;
+ -webkit-tap-highlight-color: transparent
+ }
+
+ body {
+ margin: 0;
+ line-height: inherit
+ }
+
+ hr {
+ height: 0;
+ color: inherit;
+ border-top-width: 1px
+ }
+
+ abbr:where([title]) {
+ -webkit-text-decoration: underline dotted;
+ text-decoration: underline dotted
+ }
+
+ h1,
+ h2,
+ h3,
+ h4,
+ h5,
+ h6 {
+ font-size: inherit;
+ font-weight: inherit
+ }
+
+ a {
+ color: inherit;
+ text-decoration: inherit
+ }
+
+ b,
+ strong {
+ font-weight: bolder
+ }
+
+ code,
+ kbd,
+ pre,
+ samp {
+ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+ font-feature-settings: normal;
+ font-variation-settings: normal;
+ font-size: 1em
+ }
+
+ small {
+ font-size: 80%
+ }
+
+ sub,
+ sup {
+ font-size: 75%;
+ line-height: 0;
+ position: relative;
+ vertical-align: baseline
+ }
+
+ sub {
+ bottom: -.25em
+ }
+
+ sup {
+ top: -.5em
+ }
+
+ table {
+ text-indent: 0;
+ border-color: inherit;
+ border-collapse: collapse
+ }
+
+ button,
+ input,
+ optgroup,
+ select,
+ textarea {
+ font-family: inherit;
+ font-feature-settings: inherit;
+ font-variation-settings: inherit;
+ font-size: 100%;
+ font-weight: inherit;
+ line-height: inherit;
+ letter-spacing: inherit;
+ color: inherit;
+ margin: 0;
+ padding: 0
+ }
+
+ button,
+ select {
+ text-transform: none
+ }
+
+ button,
+ input:where([type=button]),
+ input:where([type=reset]),
+ input:where([type=submit]) {
+ -webkit-appearance: button;
+ background-color: transparent;
+ background-image: none
+ }
+
+ :-moz-focusring {
+ outline: auto
+ }
+
+ :-moz-ui-invalid {
+ box-shadow: none
+ }
+
+ progress {
+ vertical-align: baseline
+ }
+
+ ::-webkit-inner-spin-button,
+ ::-webkit-outer-spin-button {
+ height: auto
+ }
+
+ [type=search] {
+ -webkit-appearance: textfield;
+ outline-offset: -2px
+ }
+
+ ::-webkit-search-decoration {
+ -webkit-appearance: none
+ }
+
+ ::-webkit-file-upload-button {
+ -webkit-appearance: button;
+ font: inherit
+ }
+
+ summary {
+ display: list-item
+ }
+
+ blockquote,
+ dd,
+ dl,
+ figure,
+ h1,
+ h2,
+ h3,
+ h4,
+ h5,
+ h6,
+ hr,
+ p,
+ pre {
+ margin: 0
+ }
+
+ fieldset {
+ margin: 0;
+ padding: 0
+ }
+
+ legend {
+ padding: 0
+ }
+
+ menu,
+ ol,
+ ul {
+ list-style: none;
+ margin: 0;
+ padding: 0
+ }
+
+ dialog {
+ padding: 0
+ }
+
+ textarea {
+ resize: vertical
+ }
+
+ input::placeholder,
+ textarea::placeholder {
+ opacity: 1;
+ color: #9ca3af
+ }
+
+ [role=button],
+ button {
+ cursor: pointer
+ }
+
+ :disabled {
+ cursor: default
+ }
+
+ audio,
+ canvas,
+ embed,
+ iframe,
+ img,
+ object,
+ svg,
+ video {
+ display: block;
+ vertical-align: middle
+ }
+
+ img,
+ video {
+ max-width: 100%;
+ height: auto
+ }
+
+ [hidden]:where(:not([hidden=until-found])) {
+ display: none
+ }
+
+ .mx-auto {
+ margin-left: auto;
+ margin-right: auto
+ }
+
+ .mb-12 {
+ margin-bottom: 3rem
+ }
+
+ .mb-2 {
+ margin-bottom: 0.5rem
+ }
+
+ .mb-3 {
+ margin-bottom: 0.75rem
+ }
+
+ .mb-6 {
+ margin-bottom: 1.5rem
+ }
+
+ .mt-1 {
+ margin-top: 0.25rem
+ }
+
+ .mt-2 {
+ margin-top: 0.5rem
+ }
+
+ .mb-4 {
+ margin-bottom: 1rem
+ }
+
+ .mb-8 {
+ margin-bottom: 2rem
+ }
+
+ .ml-2 {
+ margin-left: 0.5rem
+ }
+
+ .mt-6 {
+ margin-top: 1.5rem
+ }
+
+ .flex {
+ display: flex
+ }
+
+ .grid {
+ display: grid
+ }
+
+ .h-2 {
+ height: 0.5rem
+ }
+
+ .h-5 {
+ height: 1.25rem
+ }
+
+ .min-h-screen {
+ min-height: 100vh
+ }
+
+ .w-5 {
+ width: 1.25rem
+ }
+
+ .w-full {
+ width: 100%
+ }
+
+ .max-w-7xl {
+ max-width: 80rem
+ }
+
+ .cursor-pointer {
+ cursor: pointer
+ }
+
+ .grid-cols-1 {
+ grid-template-columns: repeat(1, minmax(0, 1fr))
+ }
+
+ .items-center {
+ align-items: center
+ }
+
+ .justify-center {
+ justify-content: center
+ }
+
+ .justify-between {
+ justify-content: space-between
+ }
+
+ .gap-4 {
+ gap: 1rem
+ }
+
+ .gap-3 {
+ gap: 0.75rem
+ }
+
+ .gap-6 {
+ gap: 1.5rem
+ }
+
+ .space-y-6> :not([hidden])~ :not([hidden]) {
+ --tw-space-y-reverse: 0;
+ margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+ margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))
+ }
+
+ .space-x-4> :not([hidden])~ :not([hidden]) {
+ --tw-space-x-reverse: 0;
+ margin-right: calc(1rem * var(--tw-space-x-reverse));
+ margin-left: calc(1rem * calc(1 - var(--tw-space-x-reverse)))
+ }
+
+ .rounded-lg {
+ border-radius: 0.5rem
+ }
+
+ .rounded-full {
+ border-radius: 9999px
+ }
+
+ .border {
+ border-width: 1px
+ }
+
+ .border-gray-200 {
+ --tw-border-opacity: 1;
+ border-color: rgb(229 231 235 / var(--tw-border-opacity, 1))
+ }
+
+ .border-green-500 {
+ --tw-border-opacity: 1;
+ border-color: rgb(34 197 94 / var(--tw-border-opacity, 1))
+ }
+
+ .border-gray-300 {
+ --tw-border-opacity: 1;
+ border-color: rgb(209 213 219 / var(--tw-border-opacity, 1))
+ }
+
+ .bg-white {
+ --tw-bg-opacity: 1;
+ background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+ }
+
+ .bg-green-50 {
+ --tw-bg-opacity: 1;
+ background-color: rgb(240 253 244 / var(--tw-bg-opacity, 1))
+ }
+
+ .bg-green-600 {
+ --tw-bg-opacity: 1;
+ background-color: rgb(22 163 74 / var(--tw-bg-opacity, 1))
+ }
+
+ .bg-blue-600 {
+ --tw-bg-opacity: 1;
+ background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1))
+ }
+
+ .bg-gray-200 {
+ --tw-bg-opacity: 1;
+ background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1))
+ }
+
+ .bg-gray-50 {
+ --tw-bg-opacity: 1;
+ background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1))
+ }
+
+ .bg-gray-600 {
+ --tw-bg-opacity: 1;
+ background-color: rgb(75 85 99 / var(--tw-bg-opacity, 1))
+ }
+
+ .bg-green-100 {
+ --tw-bg-opacity: 1;
+ background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1))
+ }
+
+ .p-4 {
+ padding: 1rem
+ }
+
+ .p-6 {
+ padding: 1.5rem
+ }
+
+ .p-3 {
+ padding: 0.75rem
+ }
+
+ .px-4 {
+ padding-left: 1rem;
+ padding-right: 1rem
+ }
+
+ .px-8 {
+ padding-left: 2rem;
+ padding-right: 2rem
+ }
+
+ .py-3 {
+ padding-top: 0.75rem;
+ padding-bottom: 0.75rem
+ }
+
+ .py-8 {
+ padding-top: 2rem;
+ padding-bottom: 2rem
+ }
+
+ .px-3 {
+ padding-left: 0.75rem;
+ padding-right: 0.75rem
+ }
+
+ .px-6 {
+ padding-left: 1.5rem;
+ padding-right: 1.5rem
+ }
+
+ .py-1 {
+ padding-top: 0.25rem;
+ padding-bottom: 0.25rem
+ }
+
+ .py-2 {
+ padding-top: 0.5rem;
+ padding-bottom: 0.5rem
+ }
+
+ .text-center {
+ text-align: center
+ }
+
+ .text-lg {
+ font-size: 1.125rem;
+ line-height: 1.75rem
+ }
+
+ .text-sm {
+ font-size: 0.875rem;
+ line-height: 1.25rem
+ }
+
+ .text-xs {
+ font-size: 0.75rem;
+ line-height: 1rem
+ }
+
+ .text-xl {
+ font-size: 1.25rem;
+ line-height: 1.75rem
+ }
+
+ .font-medium {
+ font-weight: 500
+ }
+
+ .font-semibold {
+ font-weight: 600
+ }
+
+ .font-bold {
+ font-weight: 700
+ }
+
+ .text-gray-500 {
+ --tw-text-opacity: 1;
+ color: rgb(107 114 128 / var(--tw-text-opacity, 1))
+ }
+
+ .text-gray-600 {
+ --tw-text-opacity: 1;
+ color: rgb(75 85 99 / var(--tw-text-opacity, 1))
+ }
+
+ .text-gray-800 {
+ --tw-text-opacity: 1;
+ color: rgb(31 41 55 / var(--tw-text-opacity, 1))
+ }
+
+ .text-green-700 {
+ --tw-text-opacity: 1;
+ color: rgb(21 128 61 / var(--tw-text-opacity, 1))
+ }
+
+ .text-white {
+ --tw-text-opacity: 1;
+ color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+ }
+
+ .text-gray-700 {
+ --tw-text-opacity: 1;
+ color: rgb(55 65 81 / var(--tw-text-opacity, 1))
+ }
+
+ .text-green-600 {
+ --tw-text-opacity: 1;
+ color: rgb(22 163 74 / var(--tw-text-opacity, 1))
+ }
+
+ .text-green-800 {
+ --tw-text-opacity: 1;
+ color: rgb(22 101 52 / var(--tw-text-opacity, 1))
+ }
+
+ .shadow-md {
+ --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+ --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
+ box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+ }
+
+ .transition-all {
+ transition-property: all;
+ transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+ transition-duration: 150ms
+ }
+
+ .hover\:border-green-200:hover {
+ --tw-border-opacity: 1;
+ border-color: rgb(187 247 208 / var(--tw-border-opacity, 1))
+ }
+
+ .hover\:bg-green-700:hover {
+ --tw-bg-opacity: 1;
+ background-color: rgb(21 128 61 / var(--tw-bg-opacity, 1))
+ }
+
+ .hover\:bg-blue-700:hover {
+ --tw-bg-opacity: 1;
+ background-color: rgb(29 78 216 / var(--tw-bg-opacity, 1))
+ }
+
+ .hover\:bg-gray-700:hover {
+ --tw-bg-opacity: 1;
+ background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1))
+ }
+
+ .focus\:border-green-500:focus {
+ --tw-border-opacity: 1;
+ border-color: rgb(34 197 94 / var(--tw-border-opacity, 1))
+ }
+
+ .focus\:ring-2:focus {
+ --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+ --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+ box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
+ }
+
+ .focus\:ring-green-500:focus {
+ --tw-ring-opacity: 1;
+ --tw-ring-color: rgb(34 197 94 / var(--tw-ring-opacity, 1))
+ }
+
+ @media (min-width: 640px) {
+ .sm\:px-6 {
+ padding-left: 1.5rem;
+ padding-right: 1.5rem
+ }
+ }
+
+ @media (min-width: 768px) {
+ .md\:col-span-2 {
+ grid-column: span 2 / span 2
+ }
+
+ .md\:grid-cols-2 {
+ grid-template-columns: repeat(2, minmax(0, 1fr))
+ }
+
+ .md\:grid-cols-3 {
+ grid-template-columns: repeat(3, minmax(0, 1fr))
+ }
+ }
+
+ @media (min-width: 1024px) {
+ .lg\:px-8 {
+ padding-left: 2rem;
+ padding-right: 2rem
+ }
+ }
+ </style>
+ <style>
+ .progress-bar {
+ transition: width 0.5s ease;
+ }
+
+ .temperature-display {
+ position: relative;
+ display: inline-block;
+ width: 120px;
+ height: 120px;
+ margin: 20px;
+ }
+
+ .temperature-display .outer-circle {
+ width: 100%;
+ height: 100%;
+ border-radius: 50%;
+ background: #f0f0f0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+ }
+
+ .temperature-display .inner-circle {
+ width: 80%;
+ height: 80%;
+ border-radius: 50%;
+ background: #fff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ flex-direction: column;
+ }
+
+ .temperature-display .temperature-value {
+ font-size: 24px;
+ font-weight: bold;
+ color: #169645;
+ }
+
+ .temperature-display .temperature-label {
+ font-size: 12px;
+ color: #666;
+ }
+
+ .card {
+ transition: all 0.3s ease;
+ }
+
+ .card:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+ }
+
+ .step-card {
+ border-left: 4px solid transparent;
+ transition: all 0.3s ease;
+ }
+
+ .step-card.active {
+ border-left: 4px solid #169645;
+ background-color: #f0fdf4;
+ }
+
+ .step-card.completed {
+ border-left: 4px solid #10b981;
+ background-color: #d1fae5;
+ }
+
+ .flower-image {
+ width: 100px;
+ height: 100px;
+ object-fit: cover;
+ border-radius: 8px;
+ box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+ }
+ </style>
+ <!-- 外部库引用 -->
+ <script src="https://inscedu2.oss-cn-beijing.aliyuncs.com/res/js/react.production.min.js"></script>
+ <script src="https://inscedu2.oss-cn-beijing.aliyuncs.com/res/js/react-dom.production.min.js"></script>
+ <script src="https://inscedu2.oss-cn-beijing.aliyuncs.com/res/js/babel.min.js"></script>
+ <script src="https://inscedu2.oss-cn-beijing.aliyuncs.com/res/js/tailwindcss.min.js"></script>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+ <!-- 绿色头部 -->
+ <header style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); padding: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+ <div style="max-width: 1280px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: flex-start;">
+ <div style="display: flex; align-items: center;">
+ <svg style="width: 32px; height: 32px; color: white; margin-right: 12px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+ </svg>
+ <h1 style="color: white; font-size: 24px; font-weight: bold; margin: 0;">锂矿原料仓储管理实训</h1>
+ </div>
+ </div>
+ </header>
+
+ <!-- 主内容区域 -->
+ <div id="root">
+ <div class="min-h-screen bg-white">
+ <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+ 
+
+ 
+ </main>
+ </div>
+ </div>
+
+ <!-- React 组件脚本 -->
+ <script type="text/babel">
+ const { useState, useEffect } = React;
+
+ const App = () => {
+ // 状态变量定义
+ const [currentStep, setCurrentStep] = useState(0);
+ const [data, setData] = useState({});
+
+ // 步骤定义
+ const steps = [
+ {
+ id: 0,
+ title: '入库验收',
+ description: '负责锂精矿、碳酸锂等原料的入库验收工作，核对原料品位和数量，确保原料质量符合标准，为后续仓储管理奠定基础。',
+ actions: ['核对锂精矿品位检测报告与实物', '清点原料数量并登记入库台账', '检查包装完整性和安全标识']
+ },
+ {
+ id: 1,
+ title: '库位规划',
+ description: '根据锂矿原料品类特性进行分区存储，合理规划库位布局，提高仓库空间利用率和作业效率。',
+ actions: ['按原料品类划分存储区域', '设置库位标识牌和警示标志', '建立库位编码管理体系']
+ },
+ {
+ id: 2,
+ title: '库存盘点',
+ description: '每月定期进行库存盘点作业，确保账实相符，及时发现并处理库存差异，保证数据准确性。',
+ actions: ['制定月度盘点计划和人员分工', '现场清点实物并记录盘点数据', '核对系统数据与实物差异']
+ },
+ {
+ id: 3,
+ title: 'WMS 系统录入',
+ description: '使用 WMS 仓储管理系统（模拟表格）录入库存数据，实现仓储信息化管理，提升数据追溯能力。',
+ actions: ['登录 WMS 系统并选择对应模块', '录入入库/出库/调拨数据', '生成库存台账和流水记录']
+ },
+ {
+ id: 4,
+ title: '库存报表生成',
+ description: '根据 WMS 系统数据生成各类库存报表，为管理层决策提供数据支持，分析库存周转情况。',
+ actions: ['选择报表类型和日期范围', '导出库存明细表和汇总表', '分析库存周转率和呆滞料']
+ }
+ ];
+
+ // 渲染步骤指示器
+ const renderStepIndicator = () => {
+ return steps.map((step, index) => {
+ const isActive = index === currentStep;
+ const isCompleted = index < currentStep;
+ const bgClass = isActive ? 'bg-green-600 text-white' : 
+ isCompleted ? 'bg-green-500 text-white' : 
+ 'bg-gray-200 text-gray-600';
+ return (
+ <div key={step.id} className={`px-4 py-2 rounded-lg ${bgClass}`}>
+ 步骤{index + 1}: {step.title.replace('阶段', '')}
+ </div>
+ );
+ });
+ };
+
+ // 渲染操作项
+ const renderActions = () => {
+ const step = steps[currentStep];
+ return step.actions.map((action, index) => (
+ <div key={index} className="bg-gray-50 p-3 rounded-lg">
+ <span className="text-sm text-gray-600">{action}</span>
+ </div>
+ ));
+ };
+
+ // 计算进度百分比
+ const progressPercent = ((currentStep + 1) / steps.length) * 100;
+
+ // 完成当前步骤
+ const completeCurrentStep = () => {
+ if (currentStep < steps.length - 1) {
+ setCurrentStep(currentStep + 1);
+ } else {
+ // 完成所有步骤
+ alert('完成！');
+ }
+ };
+
+ // 返回上一步
+ const goBack = () => {
+ if (currentStep > 0) {
+ setCurrentStep(currentStep - 1);
+ }
+ };
+
+ // 重新开始
+ const restart = () => {
+ setCurrentStep(0);
+ setData({});
+ };
+
+ return (
+ <div>
+ {/* 步骤进度条 */}
+ <div className="bg-white rounded-lg shadow-md p-4 mb-6">
+ <div className="flex justify-between items-center mb-2">
+ <div className="flex space-x-4">
+ {renderStepIndicator()}
+ </div>
+ </div>
+ <div className="w-full bg-gray-200 rounded-full h-2">
+ <div className="bg-green-600 h-2 rounded-full progress-bar" style={{width: `${progressPercent}%`}}></div>
+ </div>
+ </div>
+
+ {/* 主要内容卡片 */}
+ <div className="space-y-6 mb-8">
+ <div className="bg-white rounded-lg shadow-md p-6">
+ <div className="flex items-center justify-between mb-4">
+ <h2 className="text-xl font-bold text-gray-800">
+ 第 {currentStep + 1} 步：{steps[currentStep].title}
+ </h2>
+ <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">
+ {currentStep + 1}/{steps.length}
+ </span>
+ </div>
+ <p className="text-gray-600 mb-6">{steps[currentStep].description}</p>
+ 
+ {/* 操作列表 */}
+ <div className="mb-6">
+ <h3 className="font-semibold text-gray-700 mb-3">需要执行的操作:</h3>
+ <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+ {renderActions()}
+ </div>
+ </div>
+
+ <!-- 表单内容区域 - 根据步骤动态渲染 -->
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+ 
+ </div>
+
+ {/* 按钮区域 */}
+ <div className="flex justify-between mt-6">
+ <button 
+ onClick={goBack}
+ disabled={currentStep === 0}
+ className="px-6 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+ >
+ 上一步
+ </button>
+ <div className="flex space-x-4">
+ <button 
+ onClick={completeCurrentStep}
+ className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium"
+ >
+ {currentStep === steps.length - 1 ? '完成' : '下一步'}
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ {/* 底部按钮 */}
+ <div className="flex justify-center space-x-4">
+ <button 
+ onClick={restart}
+ className="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium"
+ >
+ 重新开始
+ </button>
+ </div>
+ </div>
+ );
+ };
+
+ // 渲染应用
+ const root = ReactDOM.createRoot(document.getElementById('root'));
+ root.render(<App />);
+ </script>
+</body>
+
+</html>

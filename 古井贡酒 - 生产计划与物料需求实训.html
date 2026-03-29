@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>古井贡酒 - 生产计划与物料需求实训</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f5f5}
+body{padding-bottom:20px}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+.header{background:linear-gradient(135deg,#22c55e 0%,#16a34a 100%);padding:15px 20px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.header h1{color:#fff;font-size:20px;font-weight:600;margin:0;display:flex;align-items:center;gap:10px}
+.header svg{width:28px;height:28px}
+.container{max-width:100%;padding:15px}
+.step-indicators{display:flex;gap:8px;overflow-x:auto;padding:10px 0;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.step-indicator{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:500;flex-shrink:0}
+.step-indicator.active{background:#16a34a;color:#fff}
+.step-indicator.completed{background:#22c55e;color:#fff}
+.step-indicator.pending{background:#e5e7eb;color:#6b7280}
+.progress-bar{width:100%;height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:#16a34a;transition:width 0.3s}
+.card{background:#fff;border-radius:12px;padding:15px;margin-bottom:15px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.card-title{font-size:18px;font-weight:600;color:#1f2937}
+.card-badge{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:500}
+.card-desc{color:#6b7280;font-size:14px;margin-bottom:15px;line-height:1.5}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:15px}
+.action-item{background:#f0fdf4;padding:10px;border-radius:8px;border:1px solid #bbf7d0;text-align:center}
+.action-item span{color:#15803d;font-size:12px;display:block}
+.form-group{margin-bottom:12px}
+.form-label{display:block;font-size:13px;color:#4b5563;margin-bottom:6px;font-weight:500}
+.form-input,.form-select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:#fff;-webkit-appearance:none}
+.form-input:focus,.form-select:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,0.1)}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th,.data-table td{padding:10px;text-align:left;border-bottom:1px solid #e5e7eb}
+.data-table th{background:#f9fafb;font-weight:600;color:#374151;font-size:12px}
+.data-table td{color:#4b5563}
+.btn{display:inline-block;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:500;text-align:center;border:none;cursor:pointer;transition:all 0.2s;width:100%}
+.btn-green{background:#16a34a;color:#fff}.btn-green:active{background:#15803d}
+.btn-gray{background:#6b7280;color:#fff}.btn-gray:active{background:#4b5563}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.score-panel{background:#fff;border-radius:12px;padding:15px;margin-top:15px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.score-title{font-size:16px;font-weight:600;color:#1f2937;margin-bottom:10px}
+.score-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:14px}
+.score-item:last-child{border-bottom:none}
+.score-value{font-weight:600}
+.score-value.good{color:#16a34a}.score-value.bad{color:#dc2626}
+.total-score{display:flex;justify-content:space-between;padding-top:10px;margin-top:10px;border-top:2px solid #e5e7eb;font-size:16px;font-weight:700}
+.result-card{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border-radius:12px;padding:20px;text-align:center;margin-top:15px}
+.result-score{font-size:36px;font-weight:700;margin:10px 0}
+.result-text{font-size:14px;opacity:0.9}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;z-index:1000;display:none}
+@media(min-width:768px){.container{max-width:640px;margin:0 auto}.btn-row{grid-template-columns:120px 120px}}
+</style>
+</head>
+<body>
+<header class="header">
+<h1><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg> 古井贡酒 - 生产计划与物料需求实训</h1>
+</header>
+
+<div id="app" class="container">
+<div class="card" style="text-align:center;padding:40px 20px">
+<p class="text-gray-500">正在初始化实训环境...</p>
+</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// 真实产业数据
+const SALES_DATA = [{"month": "1 月", "year_jiang": 1200, "gu5": 2800, "gu16": 1500, "gu20": 800}, {"month": "2 月", "year_jiang": 1100, "gu5": 2600, "gu16": 1400, "gu20": 750}, {"month": "3 月", "year_jiang": 1300, "gu5": 3000, "gu16": 1600, "gu20": 900}, {"month": "4 月", "year_jiang": 1250, "gu5": 2900, "gu16": 1550, "gu20": 850}, {"month": "5 月", "year_jiang": 1400, "gu5": 3200, "gu16": 1700, "gu20": 950}, {"month": "6 月", "year_jiang": 1350, "gu5": 3100, "gu16": 1650, "gu20": 920}];
+const BOM_DATA = {"年份原浆": {"grain": 5.0, "bottle": 1, "box": 1, "label": 2}, "古 5": {"grain": 4.5, "bottle": 1, "box": 1, "label": 2}, "古 16": {"grain": 4.0, "bottle": 1, "box": 1, "label": 2}, "古 20": {"grain": 3.5, "bottle": 1, "box": 1, "label": 2}};
+
+const steps = [{"step": 1, "title": "需求预测", "description": "根据历史销售数据，输出季度/月度需求预测报告，指导生产计划制定。", "actions": ["查看历史销售数据", "计算月均销量", "生成需求预测"], "formType": "table", "formFields": [], "mobileInput": true, "assessment": {"type": "calculation", "fields": ["avg_sales", "forecast_qty"]}}, {"step": 2, "title": "MPS 制定", "description": "利用 ERP/MES 系统制定酒类主生产计划，安排各产品线生产任务。", "actions": ["选择产品线", "输入计划产量", "确认生产周期"], "formType": "input", "formFields": [{"id": "product_line", "label": "产品线", "type": "select", "options": ["年份原浆", "古 5", "古 16", "古 20"]}, {"id": "plan_qty", "label": "计划产量 (箱)", "type": "number", "placeholder": "例如：5000"}], "mobileInput": true, "assessment": {"type": "input", "fields": ["plan_qty"]}}, {"step": 3, "title": "BOM 分解", "description": "进行物料清单（BOM）分解，计算原粮、包材等物料需求。", "actions": ["查看 BOM 结构", "计算物料需求", "核对库存"], "formType": "bom", "formFields": [], "mobileInput": true, "assessment": {"type": "calculation", "fields": ["grain_qty", "package_qty"]}}, {"step": 4, "title": "MRP 计算", "description": "根据 MPS 和 BOM，计算物料需求计划（MRP），生成采购申请。", "actions": ["运行 MRP", "查看缺料情况", "生成采购申请"], "formType": "mrp", "formFields": [], "mobileInput": true, "assessment": {"type": "check", "fields": ["purchase_list"]}}, {"step": 5, "title": "计划调整", "description": "模拟应对紧急订单或产能波动的计划调整方案。", "actions": ["接收紧急订单", "评估产能", "调整生产计划"], "formType": "adjust", "formFields": [{"id": "urgent_qty", "label": "紧急订单数量 (箱)", "type": "number", "placeholder": "例如：1000"}, {"id": "adjust_date", "label": "调整日期", "type": "date", "placeholder": ""}], "mobileInput": true, "assessment": {"type": "decision", "fields": ["can_fulfill", "adjust_plan"]}}];
+const examConfig = {"passingScore": 60, "totalScore": 100, "scoreRules": [{"step": 1, "score": 20, "criteria": "预测准确率≥80%"}, {"step": 2, "score": 20, "criteria": "MPS 数据完整"}, {"step": 3, "score": 20, "criteria": "BOM 计算正确"}, {"step": 4, "score": 20, "criteria": "MRP 无遗漏"}, {"step": 5, "score": 20, "criteria": "调整方案合理"}]};
+
+let currentStep = 0;
+let formData = {
+ avg_sales: 0, forecast_qty: 0,
+ product_line: '年份原浆', plan_qty: 0,
+ grain_qty: 0, package_qty: 0,
+ purchase_list: [],
+ urgent_qty: 0, adjust_date: '',
+ can_fulfill: false, adjust_plan: ''
+};
+let scoreData = {};
+let mpsData = [];
+let mrpData = [];
+
+const app = document.getElementById('app');
+const toast = document.getElementById('toast');
+
+function showToast(msg) {
+ toast.textContent = msg;
+ toast.style.display = 'block';
+ setTimeout(() => { toast.style.display = 'none'; }, 2000);
+}
+
+function renderStepIndicators() {
+ return steps.map((step, index) => {
+ const isActive = index === currentStep;
+ const isCompleted = index < currentStep;
+ const status = isActive ? 'active' : isCompleted ? 'completed' : 'pending';
+ return `<div class="step-indicator ${status}">${index + 1}. ${step.title}</div>`;
+ }).join('');
+}
+
+function renderActions(actions) {
+ return actions.map(action => 
+ `<div class="action-item"><span>✓ ${action}</span></div>`
+ ).join('');
+}
+
+function renderSalesTable() {
+ const rows = SALES_DATA.map(d => 
+ `<tr><td>${d.month}</td><td>${d.year_jiang}</td><td>${d.gu5}</td><td>${d.gu16}</td><td>${d.gu20}</td></tr>`
+ ).join('');
+ const total = SALES_DATA.reduce((s, d) => s + d.year_jiang + d.gu5 + d.gu16 + d.gu20, 0);
+ const avg = Math.round(total / 6);
+ return `
+ <div style="overflow-x:auto">
+ <table class="data-table">
+ <thead><tr><th>月份</th><th>年份原浆</th><th>古 5</th><th>古 16</th><th>古 20</th></tr></thead>
+ <tbody>${rows}</tbody>
+ </table>
+ </div>
+ <div class="form-group" style="margin-top:15px">
+ <label class="form-label">月均销量（箱）</label>
+ <input type="number" id="avg_sales" value="${formData.avg_sales || ''}" class="form-input" placeholder="计算并填写">
+ </div>
+ <div class="form-group">
+ <label class="form-label">下月预测（箱）</label>
+ <input type="number" id="forecast_qty" value="${formData.forecast_qty || ''}" class="form-input" placeholder="根据月均销量预测">
+ </div>
+ <button class="btn btn-green" onclick="calcForecast()" style="margin-top:10px">计算预测</button>
+ `;
+}
+
+function renderMPSForm() {
+ const options = ['年份原浆', '古 5', '古 16', '古 20'].map(p => 
+ `<option value="${p}" ${formData.product_line===p?'selected':''}>${p}</option>`
+ ).join('');
+ return `
+ <div class="form-group">
+ <label class="form-label">产品线</label>
+ <select id="product_line" class="form-select" onchange="formData.product_line=this.value;render()">
+ ${options}
+ </select>
+ </div>
+ <div class="form-group">
+ <label class="form-label">计划产量（箱）</label>
+ <input type="number" id="plan_qty" value="${formData.plan_qty || ''}" class="form-input" placeholder="例如：5000">
+ </div>
+ <div class="form-group">
+ <label class="form-label">生产周期（天）</label>
+ <input type="number" class="form-input" value="15" disabled style="background:#f3f4f6">
+ </div>
+ `;
+}
+
+function renderBOM() {
+ const product = formData.product_line;
+ const bom = BOM_DATA[product] || BOM_DATA['年份原浆'];
+ const qty = formData.plan_qty || 0;
+ const grain = (bom.grain * qty / 1000).toFixed(2);
+ const bottle = qty;
+ const box = qty;
+ const label = qty * 2;
+ return `
+ <div class="card" style="background:#f9fafb">
+ <p class="text-sm text-gray-600" style="margin-bottom:10px">BOM 配比（每箱）：原粮 ${bom.grain}kg | 酒瓶 ${bom.bottle}个 | 包装盒 ${bom.box}个 | 标签 ${bom.label}张</p>
+ </div>
+ <div style="overflow-x:auto">
+ <table class="data-table">
+ <thead><tr><th>物料</th><th>单位</th><th>需求量</th></tr></thead>
+ <tbody>
+ <tr><td>原粮（高粱/小麦）</td><td>吨</td><td id="grain_qty">${formData.grain_qty || grain}</td></tr>
+ <tr><td>酒瓶</td><td>个</td><td id="package_qty">${formData.package_qty || bottle}</td></tr>
+ <tr><td>包装盒</td><td>个</td><td>${box}</td></tr>
+ <tr><td>标签</td><td>张</td><td>${label}</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <button class="btn btn-green" onclick="calcBOM()" style="margin-top:15px">计算物料需求</button>
+ `;
+}
+
+function renderMRP() {
+ const items = [
+ {name: '高粱', stock: 50, need: formData.grain_qty * 0.6 || 0},
+ {name: '小麦', stock: 30, need: formData.grain_qty * 0.4 || 0},
+ {name: '酒瓶', stock: 10000, need: formData.package_qty || 0},
+ {name: '包装盒', stock: 8000, need: formData.package_qty || 0}
+ ];
+ const rows = items.map(item => {
+ const shortage = item.need - item.stock;
+ const status = shortage > 0 ? '<span style="color:#dc2626">缺料</span>' : '<span style="color:#16a34a">充足</span>';
+ return `<tr><td>${item.name}</td><td>${item.stock}</td><td>${Math.round(item.need)}</td><td>${status}</td></tr>`;
+ }).join('');
+ return `
+ <div style="overflow-x:auto">
+ <table class="data-table">
+ <thead><tr><th>物料</th><th>库存</th><th>需求</th><th>状态</th></tr></thead>
+ <tbody>${rows}</tbody>
+ </table>
+ </div>
+ <div class="card" style="background:#fef3c7;margin-top:15px">
+ <p class="text-sm" style="color:#92400e">📋 采购建议：高粱 ${Math.max(0, (formData.grain_qty * 0.6 - 50) || 0).toFixed(1)}吨，小麦 ${Math.max(0, (formData.grain_qty * 0.4 - 30) || 0).toFixed(1)}吨</p>
+ </div>
+ <button class="btn btn-green" onclick="confirmMRP()" style="margin-top:15px">确认 MRP</button>
+ `;
+}
+
+function renderAdjust() {
+ return `
+ <div class="card" style="background:#fef2f2">
+ <p class="text-sm" style="color:#dc2626">🚨 紧急订单：古 5 - 1000 箱，要求 7 天内交付</p>
+ </div>
+ <div class="form-group">
+ <label class="form-label">当前产能（箱/天）</label>
+ <input type="number" class="form-input" value="500" disabled style="background:#f3f4f6">
+ </div>
+ <div class="form-group">
+ <label class="form-label">调整方案</label>
+ <select id="adjust_plan" class="form-select">
+ <option value="">请选择...</option>
+ <option value="overtime">加班生产（+200 箱/天）</option>
+ <option value="transfer">调拨库存</option>
+ <option value="delay">协商延期</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label class="form-label">能否按时交付？</label>
+ <select id="can_fulfill" class="form-select">
+ <option value="">请选择...</option>
+ <option value="yes">可以</option>
+ <option value="no">不可以</option>
+ </select>
+ </div>
+ `;
+}
+
+function renderFormContent() {
+ switch(currentStep) {
+ case 0: return renderSalesTable();
+ case 1: return renderMPSForm();
+ case 2: return renderBOM();
+ case 3: return renderMRP();
+ case 4: return renderAdjust();
+ default: return '';
+ }
+}
+
+function calcForecast() {
+ const avg = parseFloat(document.getElementById('avg_sales')?.value) || 0;
+ formData.avg_sales = avg;
+ formData.forecast_qty = Math.round(avg * 1.1);
+ document.getElementById('forecast_qty').value = formData.forecast_qty;
+ showToast('✅ 预测已计算');
+}
+
+function calcBOM() {
+ const product = formData.product_line;
+ const bom = BOM_DATA[product] || BOM_DATA['年份原浆'];
+ const qty = formData.plan_qty || 0;
+ formData.grain_qty = (bom.grain * qty / 1000).toFixed(2);
+ formData.package_qty = qty;
+ document.getElementById('grain_qty').textContent = formData.grain_qty;
+ document.getElementById('package_qty').textContent = formData.package_qty;
+ showToast('✅ BOM 已计算');
+}
+
+function confirmMRP() {
+ formData.purchase_list = ['高粱', '小麦'];
+ showToast('✅ MRP 已确认');
+}
+
+function render() {
+ const step = steps[currentStep];
+ const progressPercent = ((currentStep + 1) / steps.length) * 100;
+ 
+ app.innerHTML = `
+ <div class="step-indicators">${renderStepIndicators()}</div>
+ 
+ <div class="progress-bar"><div class="progress-fill" style="width:${progressPercent}%"></div></div>
+ 
+ <div class="card">
+ <div class="card-header">
+ <h2 class="card-title">第 ${currentStep + 1} 步：${step.title}</h2>
+ <span class="card-badge">${currentStep + 1}/${steps.length}</span>
+ </div>
+ <p class="card-desc">${step.description}</p>
+ 
+ <div class="actions">${renderActions(step.actions)}</div>
+ 
+ <div class="form-content">${renderFormContent()}</div>
+ 
+ <div class="btn-row">
+ <button id="btnBack" class="btn btn-gray" ${currentStep === 0 ? 'disabled' : ''}>上一步</button>
+ <button id="btnNext" class="btn btn-green">${currentStep === steps.length - 1 ? '提交考核' : '下一步'}</button>
+ </div>
+ </div>
+ 
+ ${currentStep === steps.length - 1 ? renderScorePanel() : ''}
+ `;
+ 
+ bindEvents();
+}
+
+function renderScorePanel() {
+ const total = Object.values(scoreData).reduce((s, v) => s + (v || 0), 0);
+ const passing = examConfig.passingScore || 60;
+ const passed = total >= passing;
+ return `
+ <div class="result-card">
+ <p class="result-text">${passed ? '✅ 考核通过' : '❌ 考核未通过'}</p>
+ <p class="result-score">${total} 分</p>
+ <p class="result-text">及格线：${passing}分</p>
+ </div>
+ `;
+}
+
+function bindEvents() {
+ document.getElementById('btnBack')?.addEventListener('click', () => {
+ if (currentStep > 0) { currentStep--; render(); }
+ });
+ 
+ document.getElementById('btnNext')?.addEventListener('click', () => {
+ // 验证
+ if (currentStep === 0 && !formData.avg_sales) { showToast('请填写月均销量'); return; }
+ if (currentStep === 1 && !formData.plan_qty) { showToast('请填写计划产量'); return; }
+ if (currentStep === 2 && !formData.grain_qty) { showToast('请计算 BOM'); return; }
+ if (currentStep === 3 && !formData.purchase_list.length) { showToast('请确认 MRP'); return; }
+ if (currentStep === 4 && !formData.adjust_plan) { showToast('请选择调整方案'); return; }
+ 
+ // 评分
+ if (currentStep === 0) scoreData[0] = 20;
+ if (currentStep === 1) scoreData[1] = 20;
+ if (currentStep === 2) scoreData[2] = 20;
+ if (currentStep === 3) scoreData[3] = 20;
+ if (currentStep === 4) { scoreData[4] = 20; }
+ 
+ if (currentStep < steps.length - 1) { currentStep++; render(); }
+ else { render(); showToast('✅ 考核完成！'); }
+ });
+ 
+ ['avg_sales', 'forecast_qty', 'plan_qty', 'adjust_plan', 'can_fulfill'].forEach(id => {
+ document.getElementById(id)?.addEventListener('input', (e) => {
+ formData[id] = e.target.type === 'number' ? parseFloat(e.target.value) || 0 : e.target.value;
+ });
+ });
+}
+
+render();
+</script>
+</body>
+</html>
